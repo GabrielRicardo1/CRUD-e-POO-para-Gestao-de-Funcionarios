@@ -1,34 +1,34 @@
-# **AdminSimples**  
-**Sistema de Gerenciamento de Funcionários**  
+# AdminSimples: cadastro de funcionários
 
-Um projeto simples e eficiente para o gerenciamento de funcionários.  
+Aplicação web em Flask com as quatro operações de um CRUD (criar, listar, editar e excluir) para funcionários de uma empresa. Cada funcionário tem nome, cargo, salário, CPF e data de contratação.
 
-Este sistema foi projetado para atender às necessidades básicas de administração de funcionários em uma empresa, com funcionalidades de cadastro, consulta, modificação e exclusão de funcionários (CRUD). O projeto adota boas práticas de programação, validação de dados e apresenta uma interface web responsiva, desenvolvida com **Flask**.  
+Foi um exercício para praticar rotas, formulários e templates no Flask. Os dados ficam numa lista em memória, então somem quando o servidor reinicia; o próximo passo natural seria trocar a lista por SQLite.
 
----
+## Telas
 
-## **Funcionalidades**  
-- **Cadastro de funcionários:**  
-  Registra informações como nome, cargo, salário, CPF e data de contratação, com validação para evitar erros.  
+| Rota | O que faz |
+|---|---|
+| `/` | menu inicial |
+| `/list` | tabela com todos os funcionários |
+| `/create` | formulário de cadastro |
+| `/edit/<id>` | edição de um funcionário |
+| `/delete/<id>` | exclusão (POST) |
 
-- **Listagem de funcionários:**  
-  Exibe todos os funcionários cadastrados de maneira organizada.  
+## Estrutura
 
-- **Edição de dados:**  
-  Permite atualizar informações existentes, como cargo, nome ou salário, de forma intuitiva.  
+```
+projGestaoEmpresas/
+  app.py          rotas e lógica do CRUD
+  models.py       classes Funcionario e SistemaCadastro (versão orientada a objetos, em andamento)
+  templates/      páginas Jinja com Bootstrap
+```
 
-- **Exclusão de funcionários:**  
-  Remove registros pelo CPF com facilidade.  
+## Como executar
 
-- **Organização do código:**  
-  Estrutura modular para facilitar a manutenção e a adição de novas funcionalidades.  
+```bash
+pip install -r requirements.txt
+cd projGestaoEmpresas
+python app.py
+```
 
----
-
-- Totalmente implementado com **Python**, utilizando o framework **Flask** para a interface web.  
-
-## **Tecnologias Utilizadas**  
-- **Linguagem:** Python  
-- **Framework:** Flask  
-- **Frontend:** HTML e CSS  
-- **Design Responsivo:** CSS customizado  
+Depois é só abrir `http://127.0.0.1:5000`.
